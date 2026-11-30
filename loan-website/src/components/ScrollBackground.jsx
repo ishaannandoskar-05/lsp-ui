@@ -25,6 +25,7 @@ const ScrollBackground = ({
       const wrapper = wrapperRef.current;
       const frame = frameRef.current;
       const img = imageRef.current;
+      
 
       if (!wrapper || !frame || !img) return;
 
