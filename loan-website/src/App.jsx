@@ -1,24 +1,19 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import { Navbar } from './pages/navbar'
-import ScrollBackground from "./components/ScrollBackground";
+import ScrollBackground from './components/ScrollBackground'
+import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <Navbar />
       <ScrollBackground
-        image="/hero-bg.jpg"
+        image={heroImg}
         initialHeight={100}
-        finalHeight={45}
-        scrollDistance={900}
-        minHeight={40}
-      />
+        finalHeight={50}
+      >
+        <Navbar />
+      </ScrollBackground>
 
       <section className="next-section">
         <h1>Explore Our Services</h1>
