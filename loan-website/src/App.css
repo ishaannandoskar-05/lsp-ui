@@ -1,0 +1,161 @@
+/* Navbar */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 1400px;
+  min-height: 80px;
+  margin: 10px auto;
+  gap: 30px;
+  z-index: 100;
+}
+
+/* Navbar Sections */
+.navbar-contains {
+  display: flex;
+  align-items: center;
+}
+
+/* Logo */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.icon {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.icon-text {
+  font-size: 25px;
+  font-weight: 700;
+  color: #010c2d;
+}
+
+/* Navigation */
+.navbar-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 35px);
+}
+
+.nav-link {
+  position: relative;
+  padding: 8px 0;
+  color: #010c2d;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+/* Underline Animation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #2563eb;
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover {
+  color: #2563eb;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Action Buttons */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.login-button,
+.apply-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.login-button {
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+  color: #010c2d;
+  border-radius: 8px;
+}
+
+.login-button:hover {
+  color: #2563eb;
+  background: #eff4ff;
+}
+
+.login-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.apply-button {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #010c2d;
+  color: white;
+}
+
+.apply-button:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar-container {
+    width: 95%;
+    gap: 15px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar-container {
+    flex-wrap: wrap;
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+}
