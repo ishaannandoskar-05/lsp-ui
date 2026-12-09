@@ -1,0 +1,17 @@
+.navbar { position:fixed; inset:0 0 auto; z-index:50; height:var(--nav); display:flex; align-items:center; justify-content:space-between; gap:24px; padding:0 max(20px,calc((100% - 1180px)/2)); background:#fffffff7; border-bottom:1px solid var(--line) }
+.brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:1.25rem; color:var(--navy); text-decoration:none }
+.brand img { transition:transform .35s var(--ease) } .brand:hover img { transform:rotate(-8deg) scale(1.06) }
+.menu { display:flex; flex:1; justify-content:space-between; align-items:center; margin-left:24px }
+.menu nav { display:flex; gap:28px; margin-inline:auto }
+.nav-link { position:relative; font-size:.92rem; font-weight:500; text-decoration:none; padding:8px 0; white-space:nowrap }
+.nav-link::after { content:""; position:absolute; left:0; right:0; bottom:2px; height:2px; background:var(--blue); transform:scaleX(0); transform-origin:center; transition:transform .4s var(--ease) }
+.nav-link:hover::after,.nav-link:focus-visible::after,.nav-link.active::after { transform:scaleX(1) }
+.actions { display:flex; gap:10px; margin-left:24px }
+.menu-btn { display:none; min-height:44px; padding:0 16px; background:none; border:1.5px solid var(--line); border-radius:var(--r); font:500 .9rem Poppins,sans-serif }
+@media (max-width:1080px) {
+  .menu-btn { display:block }
+  .menu { position:absolute; top:var(--nav); left:0; right:0; margin:0; flex-direction:column; align-items:stretch; gap:20px; padding:20px; background:#fff; border-bottom:1px solid var(--line); max-height:calc(100svh - var(--nav)); overflow:auto; opacity:0; transform:translateY(-8px); visibility:hidden; transition:opacity .25s, transform .25s var(--ease), visibility .25s }
+  .menu.open { opacity:1; transform:none; visibility:visible }
+  .menu nav { flex-direction:column; align-items:flex-start; gap:6px; margin:0 }
+  .actions { margin:0 } .actions .btn { flex:1 }
+}

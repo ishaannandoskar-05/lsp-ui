@@ -1,0 +1,16 @@
+.page { padding:calc(var(--nav) + 64px) 0 96px }
+.page h1 { font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1.2rem }
+.page h2 { font-size:1.5rem; margin:1.5rem 0 1rem }
+.page p { margin-bottom:1rem }
+.page.narrow { max-width:760px }
+.page.auth { max-width:460px }
+.page form { display:flex; flex-direction:column; gap:14px }
+.page form .cta { margin-top:12px }
+.progress { display:flex; gap:6px; margin:24px 0 }
+.progress li { flex:1; border-top:4px solid var(--line); padding-top:8px; font-size:.75rem; color:var(--muted); transition:border-color .4s }
+.progress li.on { border-color:var(--blue); color:var(--navy) }
+.review div { display:flex; justify-content:space-between; gap:20px; padding:10px 0; border-bottom:1px solid var(--line) } .review dd { text-align:right; font-weight:500; overflow-wrap:anywhere; min-width:0 }
+.check { display:flex; gap:12px; align-items:flex-start } .check input { width:20px; height:20px; min-height:0; flex:none; margin-top:3px }
+.row { display:flex; gap:28px; align-items:center; padding:28px 0; border-top:1px solid var(--line) } .row>div { flex:1 } .row h2 { margin:0 0 6px }
+.track { border-top:1px solid var(--line); margin-top:24px }
+@media (max-width:640px) { .row { flex-direction:column; align-items:flex-start } .progress span { display:none } }

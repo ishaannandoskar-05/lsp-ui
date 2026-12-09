@@ -7,7 +7,7 @@ export const Navbar = () => {
       <div className="navbar-contains">
         <div className="navbar-brand">
           <img className="icon" src="/logo.png" alt="Logo" />
-          
+          <span className="icon-text">LoanEase</span>
         </div>
       </div>
 

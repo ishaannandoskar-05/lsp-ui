@@ -25,8 +25,7 @@ const ScrollBackground = ({
       const wrapper = wrapperRef.current;
       const frame = frameRef.current;
       const img = imageRef.current;
-      
-
+      img.src = "../../public/logo.png";
       if (!wrapper || !frame || !img) return;
 
       const viewportHeight = window.innerHeight;
