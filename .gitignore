@@ -8,8 +8,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Dependencies and build output
+node_modules
 node_modules/
+dist
 dist/
+dist-ssr
 dist-ssr/
 *.local
 
@@ -18,11 +21,24 @@ dist-ssr/
 .env.*
 !.env.example
 
-# Python virtual environments and bytecode
+# Python virtual environments, bytecode and test caches
 .venv/
 venv/
+backend/.venv
 __pycache__/
 *.py[cod]
+.pytest_cache
+
+# Local database files, backups and backend artifacts
+*.db
+*.sqlite*
+*.dump
+backend.zip
+backend/backups/
+backend/dob.csv
+
+# Local lock backup
+package-lock.json.bak
 
 # Editor directories and files
 .vscode/*

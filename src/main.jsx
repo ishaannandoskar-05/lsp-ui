@@ -11,11 +11,16 @@ import './styles/navbar.css'
 import './styles/home.css'
 import './styles/pages.css'
 import App from './App.jsx'
+import AuthProvider from './components/AuthProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <BrowserRouter><App /></BrowserRouter>
+      <BrowserRouter>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </BrowserRouter>
     </MotionConfig>
   </StrictMode>,
 )

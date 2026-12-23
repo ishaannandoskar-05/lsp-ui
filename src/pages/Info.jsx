@@ -1,15 +1,35 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LOANS } from '../lib/data'
+import { inr } from '../lib/finance'
+import { useProducts } from '../lib/useProducts'
 import { Field, Icon } from '../components/ui'
 import HowItWorks from '../components/HowItWorks'
 import PartnerBanks from '../components/PartnerBanks'
 import FAQ from '../components/FAQ'
 
 export function Loans() {
+  const { products, loading, error } = useProducts()
+
   return (
     <section className="page wrap"><h1>Loan options</h1><p className="lead">Terms and rates are set by each lending institution.</p>
-      {LOANS.map((l) => <article key={l.id} className="row"><Icon d={l.icon} /><div><h2>{l.name}</h2><p>{l.text}</p><p className="fine">Typical documents: {l.docs}.</p></div><Link className="btn primary" to={`/apply?loan=${l.id}`}>Apply</Link></article>)}
+      {loading && <p>Loading active loan products...</p>}
+      {error && <p className="fine" role="status">Showing cached product list ({error})</p>}
+      {products.map((l) => (
+        <article key={l.product_code || l.id} className="row">
+          <Icon d={l.icon} />
+          <div>
+            <h2>{l.name}</h2>
+            <p>{l.text}</p>
+            {l.min_amount != null && (
+              <p className="fine">
+                Range: {inr(l.min_amount)} – {inr(l.max_amount)} · Tenure: {l.min_tenure_months}–{l.max_tenure_months} months · Base rate: {l.base_interest_rate}% p.a.
+              </p>
+            )}
+            <p className="fine">Typical documents: {l.docs}.</p>
+          </div>
+          <Link className="btn primary" to={`/apply?loan=${l.id}`}>Apply</Link>
+        </article>
+      ))}
     </section>
   )
 }
